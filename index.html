@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Balasooriya Furniture</title>
+  <style>
+    * {margin: 0; padding: 0; box-sizing: border-box;}
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    /* ------------------- HEADER ------------------- */
+    header {
+      background: rgba(60, 30, 10, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 8px 30px; /* slightly reduced padding */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      border-bottom: 2px solid rgba(212, 163, 115, 0.5);
+    }
+
+    /* Logo and title */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.92);
+      padding: 5px 10px; /* reduced padding */
+      border-radius: 8px; /* slightly smaller radius */
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    .logo-container img {
+      height: 45px; /* reduced from 55px */
+      width: auto;
+      border: 1.5px solid #D4A373;
+      border-radius: 6px;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-container img:hover {
+      transform: scale(1.05);
+    }
+
+    .site-title {
+      font-size: 22px; /* slightly smaller */
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    .site-subtitle {
+      font-size: 11.5px; /* slightly smaller */
+      color: #FFDDAA;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-top: -2px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    nav a {
+      position: relative;
+      margin: 0 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      padding: 6px 0;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: #D4A373;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #D4A373;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* Mobile menu */
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+      color: #fff;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: rgba(60, 30, 10, 0.95);
+        position: absolute;
+        top: 70px;
+        left: 0;
+        text-align: center;
+        padding: 10px 0;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+      }
+
+      nav a {
+        margin: 10px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav.active {
+        display: flex;
+      }
+    }
+
+    /* ------------------- OTHER STYLES ------------------- */
+    section { 
+      background: rgba(245, 240, 235, 0.9);
+      margin: 40px 10%; 
+      padding: 40px; 
+      border-radius: 15px; 
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1); 
+    }
+    section h2 { text-align: center; color: #50321e; font-size: 28px; margin-bottom: 20px; }
+    section p { text-align: center; color: #555; max-width: 800px; margin: 0 auto 30px auto; line-height: 1.6; }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; justify-items: center; }
+    .gallery img { width: 100%; max-width: 350px; height: 220px; object-fit: cover; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.2); transition: transform 0.3s ease; cursor: pointer; }
+    .gallery img:hover {transform: scale(1.05);}
+
+    .popup { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); justify-content: center; align-items: center; flex-direction: column; }
+    .popup img { max-width: 90%; max-height: 80%; border-radius: 10px; box-shadow: 0 5px 15px rgba(255,255,255,0.3); }
+    .popup span { position: absolute; top: 20px; right: 40px; color: white; font-size: 40px; font-weight: bold; cursor: pointer; }
+
+    .nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background-color: rgba(255,255,255,0.85); color: #333; border: none; font-size: 30px; padding: 10px 15px; cursor: pointer; border-radius: 50%; box-shadow: 0 3px 10px rgba(0,0,0,0.3); transition: background 0.3s; }
+    .nav-btn:hover {background-color: #D4A373; color: white;}
+    #prevBtn {left: 50px;} #nextBtn {right: 50px;}
+
+    footer { background: rgba(245, 240, 235, 0.95); text-align: center; padding: 20px; color: #333; font-size: 15px; box-shadow: 0 -2px 5px rgba(0,0,0,0.1); }
+    footer a {color: #D4A373; text-decoration: none;}
+
+    .cta-button { background:#50321e; color:#fff; text-decoration:none; padding:12px 28px; border-radius:25px; font-weight:600; box-shadow:0 4px 8px rgba(0,0,0,0.2); transition:all 0.3s ease; }
+    .cta-button:hover { background:#3d2416; transform: scale(1.05); }
+
+    @media (max-width: 600px) {
+      header h1 {font-size: 20px;}
+      section {margin: 20px 5%; padding: 25px;}
+      section h2 {font-size: 24px;}
+      section p {font-size: 15px;}
+      .cta-button {padding:10px 20px; font-size: 14px;}
+      .gallery img {height: 180px;}
+      #prevBtn {left: 15px;}
+      #nextBtn {right: 15px;}
+    }
+
+    /* ------------------- WHATSAPP FLOAT BUTTON ------------------- */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background-color: #25D366;
+      color: #fff;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 999;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      background-color: #1ebe5d;
+    }
+
+    .product-name {
+      text-align: center;
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 18px;
+      color: #50321e;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo-container">
+    <img src="final logo (2).png" alt="Poolux Logo" />
+    <div>
+      <div class="site-title">Balasooriya Furniture</div>
+      <div class="site-subtitle">Luxury Comfort • Modern Design</div>
+    </div>
+  </div>
+
+  <span class="menu-toggle" id="menuToggle">☰</span>
+
+  <nav id="navMenu">
+    <a href="#sofas">Sofas</a>
+    <a href="#dining">Dining Sets</a>
+    <a href="#diningchairs">Dining Chairs</a>
+    <a href="#cupboards">Cupboards</a>
+    <a href="#beds">Beds</a>
+    <a href="#dressingtables">Dressing Tables</a>
+    <a href="#woodensets">Wooden Sets</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" style="text-align:center; padding:100px 20px;">
+  <div style="background: rgba(255,250,245,0.92); display:inline-block; padding:50px 30px; border-radius:20px; box-shadow:0 6px 20px rgba(0,0,0,0.25); max-width:800px;">
+    <h2 style="font-size:38px; color:#50321e; margin-bottom:15px;">Welcome to <span style="color:#D4A373;">Balasooriya Furniture</span></h2>
+    <p style="font-size:18px; color:#444; line-height:1.7; margin-bottom:30px;">
+      For over <strong>30 years</strong>, Balasooriya Furniture has been creating <strong>luxury furniture</strong> that transforms houses into elegant homes.
+      Every piece is crafted with care, blending <strong>traditional craftsmanship</strong> and <strong>modern design</strong> to bring comfort, style, and warmth to your space.
+    </p>
+    <a href="#sofas" class="cta-button">🛋️ View Our Collection</a>
+  </div>
+</section>
+
+
+
+
+<section id="sofas">
+  <h2>Sofas</h2>
+  <p>Luxury and comfort blended with perfect craftsmanship.</p>
+  <div class="gallery">
+    <div class="product"><div class="product-name">Sofa 1</div><img src="sofa_1.jpg" alt="Sofa 1" data-related="sofa_1.jpg,sofa_1_view2.jpg,sofa_1_view3.jpg"></div>
+    <div class="product"><div class="product-name">Sofa 2</div><img src="sofa_2.jpg" alt="Sofa 2" data-related="sofa_2.jpg,sofa_2_1.jpg,sofa_2_2.jpg"></div>
+    <div class="product"><div class="product-name">Sofa 3</div><img src="sofa_3.jpg" alt="Sofa 3" data-related="sofa_3.jpg,sofa_3_1.jpg,sofa_3_2.jpg"></div>
+    <div class="product"><div class="product-name">Sofa 4</div><img src="sofa_4.jpg" alt="Sofa 4" data-related="sofa_4.jpg,sofa_4_1.jpg,sofa_4_2.jpg,sofa_4_3.jpg"></div>
+    <div class="product"><div class="product-name">Sofa 5</div><img src="sofa_5.jpg" alt="Sofa 5" data-related="sofa_5.jpg,sofa_5_1.jpg,sofa_5_2.jpg"></div>
+    <div class="product"><div class="product-name">Sofa 6</div><img src="sofa_6.jpg" alt="Sofa 6" data-related="sofa_6.jpg,sofa_6_detail.jpg"></div>
+  </div>
+</section>
+
+<section id="dining">
+  <h2>Dining Sets</h2>
+  <p>Beautifully designed dining tables and chairs for every home.</p>
+  <div class="gallery">
+    <img src="dinningtable_1.jpg" alt="Dining Set 1" data-related="dinningtable_1.jpg,dinningtable_1_1.jpg,dinningtable_1_2.jpg">
+    <img src="dinningtable_2.jpg" alt="Dining Table 2" data-related="dinningtable_2.jpg">
+    <img src="dinningtable_3.jpg" alt="Dining Chair 3" data-related="dinningtable_3.jpg,dinningtable_3_seat.jpg">
+  </div>
+</section>
+
+<section id="diningchairs">
+  <h2>Dining Chairs</h2>
+  <p>Beautifully designed dining chairs for every home.</p>
+  <div class="gallery">
+    <img src="dinningchair_1.jpg" alt="Dining Chair 1" data-related="dinningchair_1.jpg,dinningchair_1_1.jpg,dinningchair_1_2.jpg">
+    <img src="dinningchair_2.jpg" alt="Dining Chair 2" data-related="dinningchair_2.jpg,dinningchair_2_1.jpg,dinningchair_2_2.jpg">
+    <img src="dinningchair_3.jpg" alt="Dining Chair 3" data-related="dinningchair_3.jpg,dinningchair_3_1.jpg">
+    <img src="dinningchair_4.jpg" alt="Dining Chair 4" data-related="dinningchair_4.jpg,dinningchair_4_1.jpg">
+    <img src="dinningchair_5.jpg" alt="Dining Chair 5" data-related="dinningchair_5.jpg,dinningchair_5_1.jpg">
+    <img src="dinningchair_6.jpg" alt="Dining Chair 6" data-related="dinningchair_6.jpg,dinningchair_6_1.jpg">
+    <img src="dinningchair_7.jpg" alt="Dining Chair 7" data-related="dinningchair_7.jpg,dinningchair_7_1.jpg,dinningchair_7_2.jpg">
+  </div>
+</section>
+
+<section id="cupboards">
+  <h2>Wardrobes & Cupboards</h2>
+  <p>Elegant designs with maximum storage space and durability.</p>
+  <div class="gallery">
+    <img src="wadrobe_1.jpg" alt="Wardrobe 1" data-related="wadrobe_1.jpg,wadrobe_1_inside.jpg,wadrobe_1_handles.jpg">
+    <img src="wadrobe_2.jpg" alt="Cupboard 2" data-related="wadrobe_2.jpg,wadrobe_2_open.jpg">
+    <img src="wadrobe_3.jpg" alt="Pantry Cupboard 3" data-related="wadrobe_3.jpg,wadrobe_3_shelves.jpg,wadrobe_3_drawer.jpg">
+  </div>
+</section>
+
+<section id="beds">
+  <h2>Beds</h2>
+  <p>Comfort and beauty crafted to perfection.</p>
+  <div class="gallery">
+    <img src="bed_1.jpg" alt="Bed 1" data-related="bed_1.jpg,bed_1_headboard.jpg,bed_1_side.jpg">
+    <img src="bed_2.jpg" alt="Bed 2" data-related="bed_2.jpg">
+    <img src="bed_3.jpg" alt="Bed 3" data-related="bed_3.jpg,bed_3_detail.jpg">
+    <img src="bed_4.jpg" alt="Bed 4" data-related="bed_4.jpg">
+    <img src="bed_5.jpg" alt="Bed 5" data-related="bed_5.jpg,bed_5_detail.jpg">
+    <img src="bed_6.jpg" alt="Bed 6" data-related="bed_6.jpg">
+  </div>
+</section>
+
+<section id="dressingtables">
+  <h2>Dressing Tables</h2>
+  <p>Beauty crafted to perfection.</p>
+  <div class="gallery">
+    <img src="dressingtable_1.jpg" alt="Dressing Table 1" data-related="dressingtable_1.jpg,dressingtable_1_mirror.jpg">
+    <img src="dressingtable_2.jpg" alt="Dressing Table 2" data-related="dressingtable_2.jpg">
+    <img src="https://via.placeholder.com/350x230?text=Dressing+Table+3" alt="Dressing Table" data-related="https://via.placeholder.com/350x230?text=Dressing+Table+3">
+  </div>
+</section>
+
+<section id="woodensets">
+  <h2>Wooden Chair Sets</h2>
+  <p>Explore our collection of wooden chair sets.</p>
+  <div class="gallery">
+    <img src="woodenset_1.jpg" alt="Chair" data-related="woodenset_1.jpg,woodenset_1_detail.jpg">
+    <img src="woodenset_2.jpg" alt="Coffee Table" data-related="woodenset_2.jpg">
+    <img src="woddenset_3.jpg" alt="Book Rack" data-related="woddenset_3.jpg,woddenset_3_inside.jpg">
+    <img src="woodenset_4.jpg" alt="Chair" data-related="woodenset_4.jpg">
+    <img src="woodenset_5.jpg" alt="Coffee Table" data-related="woodenset_5.jpg">
+    <img src="woodenset_6.jpg" alt="Book Rack" data-related="woodenset_6.jpg">
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>📞 <strong>077 184 4899</strong></p>
+  <p>✉️ <a href="mailto:balasooriyafurniture@gmail.com">balasooriyafurniture@gmail.com</a></p>
+  <p>📘 <a href="https://www.facebook.com/pooluxfurniture" target="_blank">facebook.com/pooluxfurniture</a></p>
+  <p><strong>Balasooriya Furniture (Pvt) Ltd, 356, Malagala,Padukka, Sri Lanka</strong></p>
+</section>
+
+<a href="https://wa.me/94771844899" target="_blank" class="whatsapp-float" title="Chat with us on WhatsApp">
+  💬
+</a>
+<footer>
+  <p>© 2025 Balasooriya Furniture | Designed with ❤️ by Balasooriya</p>
+</footer>
+
+<div class="popup" id="popup">
+  <span id="closePopup">&times;</span>
+  <button class="nav-btn" id="prevBtn">&#10094;</button>
+  <img id="popupImg" src="" alt="">
+  <button class="nav-btn" id="nextBtn">&#10095;</button>
+</div>
+
+<script>
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+  menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+  });
+
+  // Popup image gallery
+  const popup = document.getElementById('popup');
+  const popupImg = document.getElementById('popupImg');
+  const closePopup = document.getElementById('closePopup');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let currentSet = [];
+  let currentIndex = 0;
+  function parseRelated(attrValue) {
+    if (!attrValue) return [];
+    return attrValue.split(',').map(s => s.trim()).filter(Boolean);
+  }
+  document.querySelectorAll('.gallery img').forEach(img => {
+    img.addEventListener('click', (e) => {
+      const relatedAttr = img.getAttribute('data-related');
+      const parsed = parseRelated(relatedAttr);
+      currentSet = parsed.length > 0 ? parsed : [img.src];
+      currentIndex = currentSet.indexOf(img.src);
+      if (currentIndex < 0) currentIndex = 0;
+      popupImg.src = currentSet[currentIndex];
+      popup.style.display = 'flex';
+    });
+  });
+  function showImage() { if (currentSet.length) popupImg.src = currentSet[currentIndex]; }
+  prevBtn.addEventListener('click', e => { e.stopPropagation(); currentIndex = (currentIndex-1+currentSet.length)%currentSet.length; showImage(); });
+  nextBtn.addEventListener('click', e => { e.stopPropagation(); currentIndex = (currentIndex+1)%currentSet.length; showImage(); });
+  closePopup.addEventListener('click', () => popup.style.display='none');
+  popup.addEventListener('click', e => { if(e.target===popup) popup.style.display='none'; });
+  document.addEventListener('keydown', e => {
+    if (popup.style.display==='flex') {
+      if(e.key==='Escape') popup.style.display='none';
+      if(e.key==='ArrowLeft') prevBtn.click();
+      if(e.key==='ArrowRight') nextBtn.click();
+    }
+  });
+</script>
+</body>
+</html>
